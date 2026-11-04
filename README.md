@@ -2,6 +2,8 @@
 
 Personal [Biome](https://biomejs.dev/) preset.
 
+Requires Biome 2.6.4 or newer.
+
 ## Install
 
 ```bash
@@ -14,7 +16,7 @@ bun add -D @biomejs/biome @fqqz/biome-config
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/xxx/schema.json",
   "extends": ["@fqqz/biome-config"]
 }
 ```
@@ -37,21 +39,40 @@ Override:
 - JS: single quotes, `asNeeded` semicolons, all trailing commas
 - Linter: `recommended`
   - `suspicious/noUnknownAtRules`: off (Tailwind `@apply`, `@variant`, …)
-  - `nursery/useSortedClasses`: on for `clsx`, `cva`, `cn`, `tw`, `tw.*`
+  - `nursery/useTailwindSortedClasses`: error
+  - Uses Biome's default Tailwind functions, including `clsx`, `cn`, `tw`
+    (also `tw.div`), `cva`, and `tv`
 - Assist: organize imports
 - CSS: Tailwind directives
+
+For custom Tailwind theme values, utilities, or variants, set the stylesheet in
+the consuming project's `biome.json`:
+
+```json
+{
+  "extends": ["@fqqz/biome-config"],
+  "tailwind": {
+    "stylesheet": "./src/app.css"
+  }
+}
+```
+
+Replace the path with your project's Tailwind CSS entry file. Custom function
+names can be configured through `tailwind.mergeFunctions` and
+`tailwind.variantFunctions`; each list replaces Biome's defaults.
 
 ## Scripts
 
 ```json
 {
   "scripts": {
-    "stc": "biome lint --unsafe --write --only=nursery/useSortedClasses ./src"
+    "stc": "biome lint --unsafe --write --only=nursery/useTailwindSortedClasses ./src"
   }
 }
 ```
 
-`stc` = sort tailwind classes. `--unsafe` because `useSortedClasses` is nursery.
+`stc` = sort Tailwind classes. `--unsafe` is required because this rule's fix is
+classified as unsafe.
 
 ## Publish
 

@@ -15,17 +15,12 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "suspicious": {
         "noUnknownAtRules": "off"
       },
       "nursery": {
-        "useSortedClasses": {
-          "level": "error",
-          "options": {
-            "functions": ["clsx", "cva", "cn", "tw", "tw.*"]
-          }
-        }
+        "useTailwindSortedClasses": "error"
       }
     }
   },
